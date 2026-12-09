@@ -1,0 +1,22 @@
+class Solution:
+    def matchReplacement(self, s: str, sub: str, mappings: List[List[str]]) -> bool:
+        mp = [[False] * 128 for _ in range(128)]
+
+        for a, b in mappings:
+            mp[ord(a)][ord(b)] = True
+
+        n = len(s)
+        m = len(sub)
+
+        for i in range(n - m + 1):
+            valid = True
+
+            for j in range(m):
+                if s[i + j] != sub[j] and not mp[ord(sub[j])][ord(s[i + j])]:
+                    valid = False
+                    break
+
+            if valid:
+                return True
+
+        return False
