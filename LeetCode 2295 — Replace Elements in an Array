@@ -1,0 +1,13 @@
+class Solution:
+    def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:
+        mp = {}
+
+        for i, num in enumerate(nums):
+            mp[num] = i
+
+        for x, y in operations:
+            idx = mp[x]
+            nums[idx] = y
+            mp[y] = idx
+
+        return nums
