@@ -6,14 +6,26 @@ class Solution:
         for i in range(m):
             for j in range(n):
                 if land[i][j] == 1:
-                    r, c = i, j
+                    stack = [(i, j)]
+                    land[i][j] = 0
 
-                    while r + 1 < m and land[r + 1][j] == 1:
-                        r += 1
+                    min_r = max_r = i
+                    min_c = max_c = j
 
-                    while c + 1 < n and land[i][c + 1] == 1:
-                        c += 1
+                    while stack:
+                        r, c = stack.pop()
 
-                    ans.append([i, j, r, c])
+                        min_r = min(min_r, r)
+                        max_r = max(max_r, r)
+                        min_c = min(min_c, c)
+                        max_c = max(max_c, c)
+
+                        for nr, nc in [(r + 1, c), (r - 1, c),
+                                       (r, c + 1), (r, c - 1)]:
+                            if 0 <= nr < m and 0 <= nc < n and land[nr][nc] == 1:
+                                land[nr][nc] = 0
+                                stack.append((nr, nc))
+
+                    ans.append([min_r, min_c, max_r, max_c])
 
         return ans
